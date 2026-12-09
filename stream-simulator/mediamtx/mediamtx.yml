@@ -1,0 +1,15 @@
+# MediaMTX configuration for SCVD simulated CCTV RTSP + WebRTC/HLS streams
+logLevel: info
+logDestinations: [stdout]
+
+rtspAddress: :8554
+protocols: [tcp, udp]
+
+hlsAddress: :8888
+webrtcAddress: :8889
+
+paths:
+  all_others:
+    source: publisher
+    sourceOnDemand: no
+

@@ -1,0 +1,42 @@
+project:
+  name: scvd-violence-detection
+  seed: 42
+
+dataset:
+  raw_root: SCVD
+  processed_root: datasets/processed/SCVD
+  classes:
+    0: Normal
+    1: Violence
+    2: Weaponized
+  violent_classes: [1, 2]
+  val_ratio: 0.20
+  # Perceptual hash Hamming distance threshold for grouping consecutive 1s chunks from same scene
+  dhash_group_threshold: 10
+
+training:
+  num_frames: 16
+  frame_size: 224
+  use_amp: true
+  # Sized for 4 GB VRAM (RTX 3050 Ti Laptop GPU)
+  mobilenet_gru:
+    batch_size: 8
+    grad_accum_steps: 2
+    epochs: 20
+    lr: 3.0e-4
+  r2plus1d_18:
+    frame_size: 112
+    batch_size: 8
+    grad_accum_steps: 2
+    epochs: 12
+    lr: 1.0e-4
+
+inference:
+  window_frames: 16
+  stride_frames: 8
+  ema_alpha: 0.6
+  alert_threshold: 0.70
+  confirm_windows: 2
+  cooldown_seconds: 10.0
+  ring_buffer_seconds: 10.0
+
