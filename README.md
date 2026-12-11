@@ -1,9 +1,13 @@
 # Smart-City CCTV Violence Detection (SCVD)
 
 Real-time CCTV violence and weaponized-violence detection platform trained on **SCVD** (`Normal`, `Violence`, `Weaponized`), built for local 4 GB VRAM GPUs (`AMP FP16`).
+Using this Arch you can adapt the model to new real-world CCTV environments (e.g., reducing false positives in very different lighting, crowds, or camera angles) or add new threat classes beyond Normal, Violence, and Weaponized.
+
+
 
 # Dataset
 - **Smart-City CCTV Violence Detection Dataset (SCVD)** - [Dataset Link](https://www.kaggle.com/datasets/toluwaniaremu/smartcity-cctv-violence-detection-dataset-scvd)
+
 
 ## Architecture
 - **Computer Vision (`computer-vision/`):** Leakage-free dataset audit/splitting (`StratifiedGroupKFold` by perceptual scene group), 4 GB VRAM training (`MobileNetV3BiGRU`, `R(2+1)D-18`), ONNX export, and multi-stream RTSP sliding-window inference with ring-buffer PyAV MP4 evidence capture.
