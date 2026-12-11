@@ -16,10 +16,13 @@ Using this Arch you can adapt the model to new real-world CCTV environments (e.g
 - **Operator Dashboard (`frontend/`):** React + TypeScript live camera grid, WebSocket alerts, HTML5 evidence clip player, and operator triage actions (`Acknowledge`, `Resolve`, `False Alarm`).
 - **Infrastructure (`infrastructure/`):** Docker Compose for PostgreSQL, RabbitMQ, MinIO, MediaMTX, and Prometheus.
 
+# Main Dashboard
 ![Main Dashboard](frontend/images/Main.png)
 
+# Stats Analysis
 ![Stats Analysis](frontend/images/Stats.png)
 
+# Clips Replay
 ![Clips Replay](frontend/images/Clips.png)
 
 
